@@ -13,3 +13,4 @@
 - شخصيات وزومبي وحيوانات إضافية: Quaternius، رخصة CC0
 - الأغراض المرمية: Kenney Food Kit و free-low-poly-models (Kenney و Quaternius)، رخصة CC0. النعال مصنوعة للعبة
 - المؤثرات الصوتية والموسيقى: مختارات من OpenGameArt برخصة CC0 عبر مستودعات zuujis-cc0
+- الأساطير الخمسة (من ملفات صاحب اللعبة، مخففة ومعدّلة ومركّب لها هيكل حركة): ELYNDRA The Ivory Veilblade و ASTRAVYNE The Ivory Bloodlancer و MOURNIEL The Blackwing Empress و THE HOLY RIDER Mounted Crusader و Warrior، المصدر والرخصة لم تُؤكّد بعد
