@@ -22,12 +22,12 @@ else r+=sunC*pow(max(dot(N,H),0.),24.)*.05*s+fogC*f*.1*l.r;
 r=mix(hs(r),fogC,1.-exp(-dist*dist*fogK*fogK));o=vec4(tone(r),a);}`;
 const P=prog(VS,FS),Q=prog(`layout(location=0)in vec4 p;layout(location=1)in vec2 uv;layout(location=2)in float lay;uniform mat4 LVP;uniform vec3 O;out vec2 vU;flat out float vK;void main(){vU=uv/256.;vK=lay;gl_Position=LVP*vec4(p.xyz*.01-O,1.);}`,
 `in vec2 vU;flat in float vK;uniform mediump sampler2DArray tx;uniform float cut;out vec4 o;void main(){if(cut>.5&&texture(tx,vec3(vU,vK)).a<.42)discard;o=vec4(1);}`);
-const C={ready:false,O:[141,38,131],parts:[],P};let H,SK,X,Y,Z,TX,VT;
+const C={ready:false,far:999,inr:46,O:[141,38,131],parts:[],P};let H,SK,X,Y,Z,TX,VT;
 C.load=async(url,step)=>{
  const r=await fetch(url);if(!r.ok)throw Error('city '+r.status);
  const rd=r.body.getReader(),bits=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;bits.push(value);got+=value.length;step(Math.min(got/3608275,1))}
  const J=JSON.parse(await new Blob(bits).text());bits.length=0;
- const z=Uint8Array.from(atob(J.b64),c=>c.charCodeAt(0));J.b64='';
+ const z=(s=>{const t=atob(s),n=t.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=t.charCodeAt(i);return u})(J.b64);J.b64='';
  const raw=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
  [X,Y,Z]=J.dim;const n=J.verts;let o=0;
  /* الرؤوس: كل عمود محفوظ كفروقات */
@@ -57,7 +57,7 @@ const bind=(p,L)=>{gl.useProgram(p.p);gl.uniform3fv(p.u.O,C.O);gl.uniformMatrix4
 const go=p=>{gl.bindVertexArray(p.va);gl.drawElements(gl.TRIANGLES,p.n,gl.UNSIGNED_SHORT,0);C.tris+=p.n/3};
 C.shadow=(L,x,z)=>{bind(Q,L);for(const g of[0,1]){gl.uniform1f(Q.u.cut,g);for(const p of C.parts)if(p.g==g&&Math.abs(p.x-x)<58&&Math.abs(p.z-z)<58)go(p)}};
 C.draw=(env,VP,L,top,ex,ez,all)=>{C.tris=0;bind(P,L);env(P);gl.uniform3fv(P.u.topC,top);gl.uniform3f(P.u.dim,X,Y,Z);gl.uniform1i(P.u.sh,0);gl.uniform1i(P.u.vol,2);
- C.vis=C.parts.filter(p=>{p.d=Math.hypot(p.x-ex,p.z-ez);return(p.g!=3||p.d<46)&&(all||seen(p,VP))}).sort((a,b)=>a.d-b.d);
+ C.vis=C.parts.filter(p=>{p.d=Math.hypot(p.x-ex,p.z-ez);return(p.g!=3||p.d<C.inr)&&p.d<C.far+23&&(all||seen(p,VP))}).sort((a,b)=>a.d-b.d);
  gl.enable(gl.CULL_FACE);gl.uniform1f(P.u.cut,0);for(const p of C.vis)if(p.g==0)go(p);gl.disable(gl.CULL_FACE);gl.uniform1f(P.u.cut,1);for(const p of C.vis)if(p.g==1||p.g==3)go(p)};
 C.glass=(env,VP,L,top)=>{bind(P,L);env(P);gl.uniform3fv(P.u.topC,top);gl.uniform1f(P.u.cut,0);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);for(let i=C.vis.length;i--;)if(C.vis[i].g==2)go(C.vis[i]);gl.depthMask(true);gl.disable(gl.BLEND)};
 return C};

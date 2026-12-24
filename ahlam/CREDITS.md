@@ -9,3 +9,7 @@
 - المغامرون والهياكل: KayKit Adventurers و KayKit Skeletons by Kay Lousberg، رخصة CC0
 - الحركات: Universal Animation Library 1 و 2 by Quaternius، رخصة CC0
 - حزمتا الناس العاديين (20 NPC Characters Pack و Citizen NPC Pack 1): المصدر والرخصة لم تُؤكّد بعد
+- الناس والسفّاحين والوحوش الواقعية: حزم Characters PSX و Characters Extras و Characters Extras 01 (من ملفات صاحب اللعبة)، المصدر والرخصة لم تُؤكّد بعد
+- شخصيات وزومبي وحيوانات إضافية: Quaternius، رخصة CC0
+- الأغراض المرمية: Kenney Food Kit و free-low-poly-models (Kenney و Quaternius)، رخصة CC0. النعال مصنوعة للعبة
+- المؤثرات الصوتية والموسيقى: مختارات من OpenGameArt برخصة CC0 عبر مستودعات zuujis-cc0
