@@ -5,3 +5,11 @@
 العبها: https://hcbnkgvgg-svg.github.io/faris-game/
 
 مجسم المدرسة المهجورة من Elbolilloduro: https://elbolilloduro.itch.io
+
+## أحلام العصر
+
+لعبة مطاردة كوميدية في مدينة بلوكات، سلاحك فيها إصبعك.
+
+العبها: https://hcbnkgvgg-svg.github.io/faris-game/ahlam/
+
+مصادر المجسمات: [ahlam/CREDITS.md](ahlam/CREDITS.md)
