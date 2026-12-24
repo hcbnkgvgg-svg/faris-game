@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>حارة البلاط الأزرق</title>
+<meta name="claude:search" content="A walkable 3D map in the browser: an old Arabian quarter after rain, with a fountain square, arcade, alleys and a second courtyard, all paved with mossy blue brick tiles in 4K. The visitor walks in first person by touch joystick or keyboard, switches day, sunset and night, wet or dry ground, or takes an automatic tour. Arabic interface. حارة قديمة، ماب ثلاثي الأبعاد، بلاط أزرق.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+:root{--ink:#f2f5f4;--deep:#15242d;--brick:#8fb0c0;--moss:#b7c34a;--pt:env(safe-area-inset-top,0px);--pb:env(safe-area-inset-bottom,0px);--pl:env(safe-area-inset-left,0px);--pr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font:500 16px/1.5 "Reem Kufi","Geeza Pro",Tahoma,sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:var(--ink);border:0;cursor:pointer;min-height:44px;border-radius:6px}button:focus-visible{outline:3px solid var(--moss);outline-offset:2px}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:16px;text-align:center;background:var(--deep);z-index:9;transition:opacity .7s;padding:24px}#load.gone{opacity:0;pointer-events:none}
+#load b{font-size:34px;line-height:1.2;font-weight:700}#track{width:min(300px,76vw);height:10px;margin:auto;background:#2b404c;border-radius:3px;overflow:hidden}#bar{height:100%;width:0;background:var(--brick);transition:width .25s}.err #track{display:none}
+#start{position:fixed;inset:auto 0 0 0;padding:90px calc(28px + var(--pr)) calc(34px + var(--pb)) calc(28px + var(--pl));background:linear-gradient(#0000,#0b161dcc 55%);pointer-events:none}
+#start h1{margin:0;font-size:clamp(38px,8vw,68px);line-height:1.1;font-weight:700;text-shadow:0 2px 18px #0008}#start p{margin:8px 0 20px;max-width:34em;font-size:18px;text-shadow:0 1px 8px #000a}
+#start div{display:flex;gap:12px;flex-wrap:wrap}#start button{pointer-events:auto;padding:12px 26px;font-size:19px}#go{background:var(--moss);color:#1a2106}#gotour{background:#e9f0f2;color:#16252e}
+.hud{position:fixed;z-index:3;display:none}[data-mode=walk] .hud,[data-mode=tour] .hud,[data-mode=top] .hud{display:flex}[data-mode]:not([data-mode=title]) #start{display:none}
+#menu{top:calc(12px + var(--pt));inset-inline-start:calc(12px + var(--pr));gap:8px;flex-wrap:wrap;max-width:min(620px,calc(100vw - 190px))}
+#menu button,#act button{background:#14232ccc;padding:8px 14px}button.act{background:var(--moss)!important;color:#1a2106}
+#mapbox{top:calc(12px + var(--pt));left:calc(12px + var(--pl))}#map{width:148px;border-radius:6px;display:block;cursor:pointer;opacity:.92}
+#act{bottom:calc(26px + var(--pb));right:calc(20px + var(--pr));flex-direction:column;gap:10px}#act button{width:78px;height:62px}
+#joy{position:fixed;left:calc(26px + var(--pl));bottom:calc(30px + var(--pb));width:120px;height:120px;border-radius:50%;border:2px solid #fff6;background:#0c1a2233;display:none;pointer-events:none;z-index:2;opacity:.6}#joy.on{opacity:1}#nub{position:absolute;inset:34px;border-radius:50%;background:#e9f0f2cc}
+[data-mode=tour] #act,[data-mode=top] #act{display:none}@media(pointer:coarse){[data-mode=walk] #joy{display:block}}
+#keys{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:none;font-size:15px;background:#14232ccc;padding:6px 14px;border-radius:6px}@media(pointer:fine){[data-mode=walk] #keys{display:block}}
+#hd{position:fixed;left:calc(12px + var(--pl));top:calc(146px + var(--pt));font-size:13px;background:#14232ccc;padding:4px 10px;border-radius:6px;z-index:3}[data-mode=title] #hd{top:calc(12px + var(--pt))}
+@media(max-width:520px){#map{width:112px}#menu{max-width:calc(100vw - 142px);gap:6px}#menu button{padding:6px 10px;font-size:14px}#hd{top:calc(116px + var(--pt))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="مشهد ثلاثي الأبعاد لحارة قديمة"></canvas>
+<div id="load"><b>حارة البلاط الأزرق</b><div id="track"><div id="bar"></div></div><span id="msg" role="status">نجهّز المكان…</span></div>
+<section id="start" hidden><h1>حارة البلاط الأزرق</h1><p>ساحة ونافورة ورواق وأزقة، مرصوفة كلها ببلاطك بدقة 4K. تمشَّ فيها بعد المطر.</p><div><button id="go">ابدأ التجول</button><button id="gotour">جولة تلقائية</button></div></section>
+<nav id="menu" class="hud"><button id="time"></button><button id="wet"></button><button id="tour">جولة</button><button id="top">من فوق</button><button id="qual"></button><button id="full">ملء الشاشة</button></nav>
+<div id="mapbox" class="hud"><canvas id="map" role="button" aria-label="الخريطة: المس أي مكان لتنتقل له"></canvas></div>
+<div id="act" class="hud"><button id="low" aria-pressed="false">انزل</button><button id="run" aria-pressed="false">اركض</button></div>
+<div id="joy"><div id="nub"></div></div><div id="keys">WASD للمشي، اسحب بالماوس للنظر، Shift للركض</div><div id="hd" hidden>نحمّل البلاط بدقة 4K…</div>
+<script src="world.js"></script><script src="bake.js"></script><script src="shaders.js"></script><script src="main.js"></script>
+</body></html>
