@@ -19,7 +19,7 @@ if(m==3)r=mix(r,c*(2.1+night),.75);
 else if(m==2){float F=.05+.95*f;vec3 R=reflect(-V,N);r=mix(r,skyc(R)*(l.r*.8+.2),F)+sunC*pow(max(dot(N,H),0.),260.)*3.*s;a=.8+.2*F;}
 else if(m==1){float F=.08+.9*f;r=mix(r,skyc(reflect(-V,N))*l.r,F)+sunC*pow(max(dot(N,H),0.),120.)*2.*s;a=clamp(t.a*.75+F,0.,1.);}
 else r+=sunC*pow(max(dot(N,H),0.),24.)*.05*s+fogC*f*.1*l.r;
-r=mix(hs(r),fogC,1.-exp(-dist*dist*fogK*fogK));o=vec4(tone(r),a);}`;
+r=haze(hs(r),vW,eye,1.);o=vec4(tone(r),a);}`;
 const P=prog(VS,FS),Q=prog(`layout(location=0)in vec4 p;layout(location=1)in vec2 uv;layout(location=2)in float lay;uniform mat4 LVP;uniform vec3 O;out vec2 vU;flat out float vK;void main(){vU=uv/256.;vK=lay;gl_Position=LVP*vec4(p.xyz*.01-O,1.);}`,
 `in vec2 vU;flat in float vK;uniform mediump sampler2DArray tx;uniform float cut;out vec4 o;void main(){if(cut>.5&&texture(tx,vec3(vU,vK)).a<.42)discard;o=vec4(1);}`);
 const C={ready:false,far:999,inr:46,O:[141,38,131],parts:[],P};let H,SK,X,Y,Z,TX,VT;
