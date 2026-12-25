@@ -13,3 +13,9 @@
 العبها: https://hcbnkgvgg-svg.github.io/faris-game/ahlam/
 
 مصادر المجسمات: [ahlam/CREDITS.md](ahlam/CREDITS.md)
+
+## حارة البلاط الأزرق
+
+ماب ثلاثي الأبعاد تتمشى فيه: https://hcbnkgvgg-svg.github.io/faris-game/hara/
+
+ملف الأرضية لحالها (GLB وخامات 4K): https://hcbnkgvgg-svg.github.io/faris-game/balat/
